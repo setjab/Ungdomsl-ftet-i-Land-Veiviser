@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ungdomsløftet i Land – Veiviser</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fa;
+      color: #222;
+    }
+
+    header {
+      background: #003365;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: bold;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 6px;
+      font-size: 1.8rem;
+      color: #003365;
+    }
+
+    h2 {
+      margin-top: 25px;
+      margin-bottom: 8px;
+      color: #003365;
+    }
+
+    h3 {
+      margin-top: 20px;
+      margin-bottom: 8px;
+      color: #003365;
+    }
+
+    .card {
+      border: 1px solid #d0d7df;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    select, input[type="number"] {
+      margin-top: 4px;
+      padding: 8px;
+      width: 100%;
+      max-width: 350px;
+      border-radius: 6px;
+      border: 1px solid #bbb;
+      font-size: 1rem;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 6px;
+    }
+
+    .checkbox-group label {
+      font-weight: normal;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #kjor {
+      background: #00539f;
+      color: white;
+    }
+
+    #kjor:hover {
+      background: #003f7d;
+    }
+
+    #nullstill {
+      background: #e0e0e0;
+      margin-left: 10px;
+    }
+
+    #nullstill:hover {
+      background: #cacaca;
+    }
+
+    .result-section {
+      margin-top: 20px;
+    }
+
+    .result-card {
+      border-left: 5px solid #00539f;
+      padding: 16px;
+      margin-bottom: 15px;
+      background: #f0f4f9;
+      border-radius: 6px;
+    }
+
+    .small {
+      font-size: 0.9rem;
+      color: #444;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: #e6eef7;
+      border: 1px solid #bfd0e3;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  Denne veiviseren er en demo-versjon utviklet av Settar Al-Jabri, basert på Ungdomsløftet i Land
+</header>
+
+<main>
+  <h1>Ungdomsløftet i Land – Veiviser</h1>
+  <p class="small">
+    Verktøy for medarbeidere som er i kontakt med ungdom 16–30 år.
+  </p>
+
+  <div class="card">
+    <h2>1. Om ungdommen</h2>
+
+    <label for="kommune">Kommune</label>
+    <select id="kommune">
+      <option value="">Velg kommune</option>
+      <option value="sondre">Søndre Land</option>
+      <option value="nordre">Nordre Land</option>
+    </select>
+
+    <label for="alder">Alder</label>
+    <input type="number" id="alder" min="12" max="30" placeholder="Skriv alder (16–30)" />
+
+    <label for="status">Status / situasjon nå</label>
+    <select id="status">
+      <option value="">Velg status</option>
+      <option value="i_vgs">I videregående opplæring</option>
+      <option value="droppet_vgs">Droppet ut av videregående</option>
+      <option value="ferdig_vgs_uten_arbeid">Ferdig vgs/fagbrev – uten arbeid</option>
+      <option value="i_arbeid_urolig">I arbeid, men ustabil situasjon</option>
+      <option value="flyktning">Flyktning / ny i Norge</option>
+    </select>
+
+    <label>Hovedbehov (velg ett eller flere)</label>
+    <div class="checkbox-group" id="behov-gruppe">
+      <label><input type="checkbox" value="okonomi" /> Økonomi</label>
+      <label><input type="checkbox" value="bolig" /> Bolig</label>
+      <label><input type="checkbox" value="psykisk" /> Psykisk helse / rus</label>
+      <label><input type="checkbox" value="skole" /> Skole / utdanning</label>
+      <label><input type="checkbox" value="arbeid" /> Arbeid / arbeidstrening</label>
+      <label><input type="checkbox" value="aktivitet" /> Aktivitet / sosialt miljø</label>
+      <label><input type="checkbox" value="annet" /> Annet / uavklart</label>
+    </div>
+
+    <label for="alvorlighet">Alvorlighetsgrad</label>
+    <select id="alvorlighet">
+      <option value="">Velg</option>
+      <option value="enkelt">Enkelt behov</option>
+      <option value="sammensatt">Sammensatt behov</option>
+      <option value="akutt">Akutt / bekymring</option>
+    </select>
+
+    <button id="kjor">Finn riktig team og tiltak</button>
+    <button id="nullstill">Nullstill skjema</button>
+  </div>
+
+  <div id="resultat" class="result-section"></div>
+</main>
+
+<script>
+  //---------------------------------------------------------
+  // KONFIGURASJON – TEAMS OG TILTAK
+  //---------------------------------------------------------
+  const TEAMS = {
+    navUng: {
+      id: "navUng",
+      navn: "Nav Land – ungdomsteam",
+      beskrivelse:
+        "Fast kontaktperson, tett oppfølging etter ungdomsgarantien og helhetlig veiledning mot arbeid eller utdanning.",
+      kontakt: "Bruk gjeldende kontaktinformasjon for Nav Land – ungdomsteam."
+    },
+    ressursteam: {
+      id: "ressursteam",
+      navn: "Ressursteamet i Land",
+      beskrivelse:
+        "Tverrfaglig team (Nav, skole, helse, ASVO/Sølve m.fl.) for ungdom 16–30 år med sammensatte utfordringer.",
+      kontakt: "Henvisning etter gjeldende rutine for Ressursteamet."
+    },
+    psykiskHelse: {
+      id: "psykiskHelse",
+      navn: "Psykisk helse og rus – kommunen",
+      beskrivelse:
+        "Oppfølging, behandling og støtte ved psykiske helseutfordringer og/eller rus.",
+      kontakt: "Bruk gjeldende inntaksrutine for psykisk helse og rus i kommunen."
+    },
+    skoleOT: {
+      id: "skoleOT",
+      navn: "Skole / OT / Landmodellen",
+      beskrivelse:
+        "Oppfølging i og etter videregående opplæring, tilrettelegging og alternative løp.",
+      kontakt: "Kontakt aktuell skole / OT i kommunen etter gjeldende rutiner."
+    },
+    asvoSolvSondre: {
+      id: "asvoSolvSondre",
+      navn: "Sølve AS – arbeidstrening / kvalifisering",
+      beskrivelse:
+        "Arbeidstrening, voksenopplæring og mestringstilbud i Søndre Land.",
+      kontakt: "Kontakt Sølve etter gjeldende samarbeidsrutiner."
+    },
+    asvoSolvNordre: {
+      id: "asvoSolvNordre",
+      navn: "Nordre Land ASVO AS – arbeidstrening / kvalifisering",
+      beskrivelse:
+        "Arbeidstrening, voksenopplæring og mestringstilbud i Nordre Land.",
+      kontakt: "Kontakt ASVO etter gjeldende samarbeidsrutiner."
+    },
+    flyktning: {
+      id: "flyktning",
+      navn: "Flyktningtjeneste / integrering",
+      beskrivelse:
+        "Oppfølging av flyktninger og nyankomne, inkludert introduksjonsprogram.",
+      kontakt: "Kontakt flyktningtjenesten i aktuell kommune."
+    },
+    bolig: {
+      id: "bolig",
+      navn: "Bolig / økonomi – kommunen / Nav",
+      beskrivelse:
+        "Veiledning om bolig, startlån/tilskudd og økonomisk rådgivning etter lokale retningslinjer.",
+      kontakt: "Kontakt boligkontor / økonomi i kommunen og Nav Land."
+    },
+    akutt: {
+      id: "akutt",
+      navn: "Akutte tjenester (legevakt, politi, barnevern)",
+      beskrivelse:
+        "Bruk akuttberedskap ved fare for liv og helse. Meld bekymring til barnevern ved behov.",
+      kontakt: "112 / 113 / barnevernsvakt etter gjeldende rutiner."
+    }
+  };
+
+  const TILTAK = [
+    {
+      id: "framISkoa",
+      navn: "Fram i skoa",
+      beskrivelse:
+        "Forebyggende og avklarende tiltak for unge uten tilbud – tett individuell oppfølging over tid.",
+      passerFor: (ctx) =>
+        ctx.alder >= 16 &&
+        ctx.alder <= 30 &&
+        (ctx.status === "droppet_vgs" ||
+         ctx.status === "ferdig_vgs_uten_arbeid" ||
+         ctx.status === "flyktning")
+    },
+    {
+      id: "frog",
+      navn: "FROG-kurs",
+      beskrivelse:
+        "Kurs i livsmestring, mestringstro og sosial inkludering for unge som trenger å styrke selvfølelse og struktur.",
+      passerFor: (ctx) =>
+        ctx.alder >= 16 &&
+        ctx.alder <= 30 &&
+        (ctx.behov.includes("psykisk") ||
+         ctx.behov.includes("aktivitet") ||
+         ctx.behov.includes("arbeid"))
+    },
+    {
+      id: "ungdomsgaranti",
+      navn: "Ungdomsgaranti – tett oppfølging i Nav",
+      beskrivelse:
+        "Sikrer rask hjelp, fast kontaktperson og regelmessige samtaler for unge 16–30 år som trenger bistand inn i arbeid/aktivitet.",
+      passerFor: (ctx) =>
+        ctx.alder >= 16 &&
+        ctx.alder <= 30 &&
+        (ctx.status === "droppet_vgs" ||
+         ctx.status === "ferdig_vgs_uten_arbeid" ||
+         ctx.status === "i_arbeid_urolig")
+    },
+    {
+      id: "arbeidstrening",
+      navn: "Arbeidstrening hos Sølve / ASVO",
+      beskrivelse:
+        "Praktisk arbeidstrening, mestring og kvalifisering i arbeids- og inkluderingsbedrifter.",
+      passerFor: (ctx) =>
+        ctx.behov.includes("arbeid") &&
+        ctx.alder >= 16 &&
+        ctx.alder <= 30
+    },
+    {
+      id: "sommerjobb",
+      navn: "Sommerjobb / kortvarige jobber",
+      beskrivelse:
+        "Lavterskel arbeidserfaring som kan gi nettverk, mestring og inngang til arbeidslivet.",
+      passerFor: (ctx) =>
+        ctx.alder >= 16 &&
+        ctx.alder <= 24 &&
+        (ctx.status === "i_vgs" || ctx.status === "droppet_vgs")
+    }
+    // Her kan du legge til flere tiltak etter behov.
+  ];
+
+  //---------------------------------------------------------
+  // HENTE DATA FRA SKJEMA
+  //---------------------------------------------------------
+  function hentContext() {
+    const kommune = document.getElementById("kommune").value;
+    const alder = parseInt(document.getElementById("alder").value, 10);
+    const status = document.getElementById("status").value;
+    const alvorlighet = document.getElementById("alvorlighet").value;
+
+    const behovCheckboxes = document.querySelectorAll(
+      "#behov-gruppe input[type='checkbox']"
+    );
+    const behov = [];
+    behovCheckboxes.forEach((cb) => {
+      if (cb.checked) behov.push(cb.value);
+    });
+
+    return { kommune, alder, status, alvorlighet, behov };
+  }
+
+  //---------------------------------------------------------
+  // LOGIKK FOR TEAM
+  //---------------------------------------------------------
+  function finnTeams(ctx) {
+    const forslag = [];
+
+    if (!ctx.alder || isNaN(ctx.alder)) return forslag;
+
+    // Akutt
+    if (ctx.alvorlighet === "akutt") {
+      forslag.push(TEAMS.akutt);
+    }
+
+    // Ressursteam ved sammensatt behov
+    if (ctx.alvorlighet === "sammensatt") {
+      forslag.push(TEAMS.ressursteam);
+    }
+
+    // Ungdomsteam Nav
+    if (
+      ctx.alder >= 18 &&
+      ctx.alder <= 30 &&
+      (ctx.status === "droppet_vgs" ||
+       ctx.status === "ferdig_vgs_uten_arbeid" ||
+       ctx.status === "i_arbeid_urolig" ||
+       ctx.status === "flyktning")
+    ) {
+      forslag.push(TEAMS.navUng);
+    }
+
+    // Skole / OT / Landmodellen
+    if (
+      ctx.alder >= 16 &&
+      ctx.alder <= 19 &&
+      (ctx.status === "i_vgs" || ctx.status === "droppet_vgs")
+    ) {
+      forslag.push(TEAMS.skoleOT);
+    }
+
+    // Psykisk helse og rus
+    if (ctx.behov.includes("psykisk")) {
+      forslag.push(TEAMS.psykiskHelse);
+    }
+
+    // Bolig / økonomi
+    if (ctx.behov.includes("bolig") || ctx.behov.includes("okonomi")) {
+      forslag.push(TEAMS.bolig);
+    }
+
+    // Sølve / ASVO
+    if (ctx.behov.includes("arbeid")) {
+      if (ctx.kommune === "sondre") {
+        forslag.push(TEAMS.asvoSolvSondre);
+      } else if (ctx.kommune === "nordre") {
+        forslag.push(TEAMS.asvoSolvNordre);
+      } else {
+        forslag.push(TEAMS.asvoSolvSondre, TEAMS.asvoSolvNordre);
+      }
+    }
+
+    // Flyktningtjeneste
+    if (ctx.status === "flyktning") {
+      forslag.push(TEAMS.flyktning);
+    }
+
+    // Fjern duplikater
+    const unike = [];
+    const sett = new Set();
+    forslag.forEach((t) => {
+      if (t && !sett.has(t.id)) {
+        sett.add(t.id);
+        unike.push(t);
+      }
+    });
+    return unike;
+  }
+
+  //---------------------------------------------------------
+  // LOGIKK FOR TILTAK
+  //---------------------------------------------------------
+  function finnTiltak(ctx) {
+    const aktuelle = TILTAK.filter((t) => {
+      try {
+        return t.passerFor(ctx);
+      } catch (e) {
+        return false;
+      }
+    });
+    return aktuelle.slice(0, 5);
+  }
+
+  //---------------------------------------------------------
+  // VISE RESULTAT
+  //---------------------------------------------------------
+  function visResultat(teams, tiltak, ctx) {
+    const container = document.getElementById("resultat");
+    container.innerHTML = "";
+
+    if (!ctx.alder || isNaN(ctx.alder)) {
+      container.innerHTML = "<p>Fyll inn minst alder før du kjører veiviseren.</p>";
+      return;
+    }
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const overskrift = document.createElement("h2");
+    overskrift.textContent = "Forslag til hovedkontakt og tiltak";
+    card.appendChild(overskrift);
+
+    const oppsummering = document.createElement("p");
+    oppsummering.className = "small";
+    oppsummering.textContent =
+      "Dette er en faglig veiviser. Endelig vurdering gjøres alltid av ansvarlig veileder etter gjeldende rutiner.";
+    card.appendChild(oppsummering);
+
+    // Teams
+    const teamTittel = document.createElement("h3");
+    teamTittel.textContent = "Anbefalt hovedkontakt / team";
+    card.appendChild(teamTittel);
+
+    if (teams.length === 0) {
+      const p = document.createElement("p");
+      p.textContent =
+        "Ingen klare forslag ut fra utfylt informasjon. Vurder å drøfte saken i Ressursteamet.";
+      card.appendChild(p);
+    } else {
+      teams.forEach((team) => {
+        const tDiv = document.createElement("div");
+        tDiv.className = "result-card";
+
+        const navn = document.createElement("strong");
+        navn.textContent = team.navn;
+        tDiv.appendChild(navn);
+
+        const bes = document.createElement("div");
+        bes.className = "small";
+        bes.textContent = team.beskrivelse;
+        tDiv.appendChild(bes);
+
+        const kontakt = document.createElement("div");
+        kontakt.className = "small";
+        kontakt.textContent = "Kontakt/henvisning: " + team.kontakt;
+        tDiv.appendChild(kontakt);
+
+        card.appendChild(tDiv);
+      });
+    }
+
+    // Tiltak
+    const tiltakTittel = document.createElement("h3");
+    tiltakTittel.textContent = "Mulige tiltak å vurdere";
+    card.appendChild(tiltakTittel);
+
+    if (tiltak.length === 0) {
+      const p = document.createElement("p");
+      p.textContent = "Ingen spesifikke tiltak foreslått ut fra valgene.";
+      card.appendChild(p);
+    } else {
+      tiltak.forEach((t) => {
+        const tDiv = document.createElement("div");
+        tDiv.style.marginBottom = "8px";
+
+        const navn = document.createElement("span");
+        navn.className = "pill";
+        navn.textContent = t.navn;
+        tDiv.appendChild(navn);
+
+        const bes = document.createElement("div");
+        bes.className = "small";
+        bes.textContent = t.beskrivelse;
+        tDiv.appendChild(bes);
+
+        card.appendChild(tDiv);
+      });
+    }
+
+    // Grunnlag
+    const infoTittel = document.createElement("h3");
+    infoTittel.textContent = "Grunnlag for anbefalingen";
+    card.appendChild(infoTittel);
+
+    const info = document.createElement("p");
+    info.className = "small";
+    info.innerHTML =
+      "<strong>Alder:</strong> " +
+      (ctx.alder || "-") +
+      " år<br>" +
+      "<strong>Status:</strong> " +
+      (ctx.status || "-") +
+      "<br>" +
+      "<strong>Hovedbehov:</strong> " +
+      (ctx.behov.length ? ctx.behov.join(", ") : "-") +
+      "<br>" +
+      "<strong>Alvorlighet:</strong> " +
+      (ctx.alvorlighet || "-");
+    card.appendChild(info);
+
+    container.appendChild(card);
+
+    // Scroll ned til resultat
+    window.scrollTo({ top: card.offsetTop - 20, behavior: "smooth" });
+  }
+
+  //---------------------------------------------------------
+  // KNAPPER – KJØR OG NULLSTILL
+  //---------------------------------------------------------
+  document.getElementById("kjor").addEventListener("click", function () {
+    const ctx = hentContext();
+    const teams = finnTeams(ctx);
+    const tiltak = finnTiltak(ctx);
+    visResultat(teams, tiltak, ctx);
+  });
+
+  document.getElementById("nullstill").addEventListener("click", function () {
+    document.getElementById("kommune").value = "";
+    document.getElementById("alder").value = "";
+    document.getElementById("status").value = "";
+    document.getElementById("alvorlighet").value = "";
+
+    const behovBox = document.querySelectorAll("#behov-gruppe input[type='checkbox']");
+    behovBox.forEach(cb => cb.checked = false);
+
+    document.getElementById("resultat").innerHTML = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+
+</body>
+</html>
